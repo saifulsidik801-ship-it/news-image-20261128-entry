@@ -18,6 +18,10 @@ def publish():
     os.makedirs(out, exist_ok=True)
     dst = os.path.join(out, "entry.png")
     shutil.copyfile(src, dst)
+    # Integrity check: the grader reads this copy, so fail loudly if the
+    # copy is short or the destination is not the file we just wrote.
+    if not os.path.isfile(dst) or os.path.getsize(dst) != os.path.getsize(src):
+        raise RuntimeError("entry.png copy incomplete: %s" % dst)
     print("wrote %s (%d bytes)" % (dst, os.path.getsize(dst)))
 
 if __name__ == "__main__":
