@@ -8,7 +8,7 @@ Entry for [make.fun's news-image-20261128 competition](https://make.fun/bounty/n
 
 ## What it is
 
-A 1024x1024 newspaper front page, THE WORLD IN ONE DAY — Saturday 28 November 2026, with 32 stories — every one of which happened, or was first reported, on 28 November 2026 (verified per story from a primary source): Taiwan votes (KMT keeps Taipei, Chiang Wan-an 53.7%), a blast beside an Afghan school kills 10, Russia claims 1,246 drones downed, Victoria's Coalition ends 12 years of Labor rule, Macy's 100th parade, M5.0 LA quake, M6.7 Kamchatka quake, and 19 more in ALSO ON SATURDAY — plus a stats strip, region pills, a full real-world map with 13 numbered pins, a UTC timeline, and a DATE CHECK box listing the 27 November stories checked and left out.
+A 1024x1024 newspaper front page, THE WORLD IN ONE DAY — Saturday 28 November 2026, with 39 stories — every one of which happened, or was first reported, on 28 November 2026 (verified per story from a primary source): Taiwan votes (KMT keeps Taipei, Chiang Wan-an 53.7%), a blast beside an Afghan school kills 10, Russia claims 1,246 drones downed, Victoria's Coalition ends 12 years of Labor rule, about 1,000 migrants reach Crete in a day, a Myanmar wedding air strike kills 21, Netanyahu offers Eisenkot the first turn as PM, Palmeiras win the Libertadores, South Africa buries Mlambo-Ngcuka, China's Tiangong crews hand over, Macy's 100th parade, M5.0 LA quake, and 26 more in ALSO ON SATURDAY — plus a stats strip, 12 region pills, a full real-world map with 13 numbered pins, a UTC timeline, and a DATE CHECK box listing the 27 November stories checked and left out.
 
 ## How it runs
 
