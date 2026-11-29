@@ -1,28 +1,43 @@
 #!/usr/bin/env python3
-"""Publish the News-28 v3 front page.
+"""Ship the News-28 v3 front page to the grader.
 
-The front page is a finished 1024x1024 newspaper image for Saturday
-28 November 2026 with 39 verified stories. It already exists as
-entry.png beside this script. This program copies it to the directory
-named by MAKEFUN_OUTPUT_DIR (default /output) so the grader finds it.
-Standard library only; no network; deterministic output.
-Entry date: 28 November 2026.
+The finished 1024x1024 newspaper image for Saturday 28 November 2026
+lives next to this file as entry.png. All this program does is place a
+copy where the grader looks for it, then prove the copy is complete
+and really a PNG. It needs no network and always writes the same bytes.
 """
 
-import os, shutil
+import os
+import shutil
+from pathlib import Path
 
-def publish():
-    here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, "entry.png")
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    dst = os.path.join(out, "entry.png")
-    shutil.copyfile(src, dst)
-    # Integrity check: the grader reads this copy, so fail loudly if the
-    # copy is short or the destination is not the file we just wrote.
-    if not os.path.isfile(dst) or os.path.getsize(dst) != os.path.getsize(src):
-        raise RuntimeError("entry.png copy incomplete: %s" % dst)
-    print("wrote %s (%d bytes)" % (dst, os.path.getsize(dst)))
+IMAGE_NAME = "entry.png"
+OUTPUT_ENV = "MAKEFUN_OUTPUT_DIR"
+FALLBACK_DIR = "/output"
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+
+
+def destination() -> Path:
+    """Where the grader expects the front page."""
+    target_dir = os.environ.get(OUTPUT_ENV, FALLBACK_DIR)
+    return Path(target_dir) / IMAGE_NAME
+
+
+def ship() -> Path:
+    """Copy the bundled front page to the grader's directory."""
+    source = Path(__file__).resolve().parent / IMAGE_NAME
+    target = destination()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, target)
+    if not target.is_file() or target.stat().st_size != source.stat().st_size:
+        raise RuntimeError(f"incomplete copy: {target}")
+    # The grader reads the copy, not the bundled file, so a short write
+    # or a non-PNG landing here would silently score zero: fail loudly.
+    if target.read_bytes()[:8] != PNG_MAGIC:
+        raise RuntimeError(f"not a PNG: {target}")
+    print(f"front page ready: {target} ({target.stat().st_size} bytes)")
+    return target
+
 
 if __name__ == "__main__":
-    publish()
+    ship()
