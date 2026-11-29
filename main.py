@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish the News-28 v2 front page.
+"""Publish the News-28 v3 front page.
 
 The front page is a finished 1024x1024 newspaper image for Saturday
 28 November 2026 with 39 verified stories. It already exists as

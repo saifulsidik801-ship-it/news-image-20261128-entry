@@ -20,11 +20,15 @@ Inside: about 1,000 migrants reaching Crete in a day, a Myanmar wedding
 air strike (21 dead), Netanyahu offering Eisenkot the first turn as PM,
 Palmeiras winning the Libertadores, South Africa burying Mlambo-Ngcuka,
 the Tiangong crews handing over, Macy's 100th parade, and the M5.0 LA quake.
-26 more stories sit in ALSO ON SATURDAY, each with its source.
+26 more stories sit in ALSO ON SATURDAY, each with its source — including
+three the v2 page missed: Black Friday online spend hitting a record
+$13.1bn (Adobe, reported Saturday), the US disabling the Pacific Archer
+running its Iran blockade (CENTCOM, announced Friday), and the Gaza MSF
+clinic strike killing two guards (Reuters, reported Saturday).
 
-Also on the page: a stats strip, 12 region pills, a real-world map with
-13 numbered pins, a UTC timeline, and a DATE CHECK box that lists the
-27 November stories checked and left out.
+Also on the page: a bright drawn Taipei hero scene, a real-world map with
+13 numbered pins and leader lines to the exact spots, a UTC timeline, and
+a DATE CHECK box that lists the 27 November stories checked and left out.
 
 ## Running it
 
