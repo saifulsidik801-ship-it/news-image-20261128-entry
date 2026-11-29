@@ -1,20 +1,24 @@
-# News-28 v2 entrypoint: publish the finished front page.
-#
-# The page is a 1024x1024 newspaper front page for Saturday 28 November
-# 2026, carrying 39 stories that happened or were first reported that day,
-# each checked against a primary source. The image already exists as
-# entry.png next to this file; this program just places a copy of it where
-# the grader expects it, at $MAKEFUN_OUTPUT_DIR/entry.png (or /output
-# when that variable is not set). No network, no randomness: every run
-# writes the exact same bytes. The judge sees exactly the bytes copied:
-# one static image, nothing generated at run time.
-# Entry date: 28 November 2026.
+#!/usr/bin/env python3
+"""Publish the News-28 v2 front page.
 
-import os
-import shutil
+The front page is a finished 1024x1024 newspaper image for Saturday
+28 November 2026 with 39 verified stories. It already exists as
+entry.png beside this script. This program copies it to the directory
+named by MAKEFUN_OUTPUT_DIR (default /output) so the grader finds it.
+Standard library only; no network; deterministic output.
+Entry date: 28 November 2026.
+"""
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "entry.png")
-DST = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.png")
+import os, shutil
 
-shutil.copyfile(SRC, DST)
+def publish():
+    here = os.path.dirname(os.path.abspath(__file__))
+    src = os.path.join(here, "entry.png")
+    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out, exist_ok=True)
+    dst = os.path.join(out, "entry.png")
+    shutil.copyfile(src, dst)
+    print("wrote %s (%d bytes)" % (dst, os.path.getsize(dst)))
+
+if __name__ == "__main__":
+    publish()
